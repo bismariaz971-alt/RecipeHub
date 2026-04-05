@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/home">
+
+
+    <fragment
+        android:id="@+id/home"
+        android:name="com.example.recipeapp.ui.home.HomeFragment"
+        android:label="Home">
+        <action
+            android:id="@+id/action_home_to_detail"
+            app:destination="@+id/detail"
+           />
+
+    </fragment>
+  <fragment
+      android:id="@+id/search"
+      android:name="com.example.recipeapp.ui.search.SearchFragment"
+      android:label="Search">
+
+      <action
+          android:id="@+id/action_search_to_detail"
+          app:destination="@+id/detail"/>
+<!--          app:popUpTo="@id/search"-->
+<!--          app:popUpToInclusive="false"-->
+
+
+  </fragment>
+    <fragment
+        android:id="@+id/saved"
+        android:name="com.example.recipeapp.ui.saved.SavedFragment"
+        android:label="Saved">
+        <action
+            android:id="@+id/action_saved_to_detail"
+            app:destination="@+id/detail"/>
+<!--            app:popUpTo="@drawable/saved"-->
+<!--            app:popUpToInclusive="false"/>-->
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/detail"
+        android:name="com.example.recipeapp.ui.detail.DetailFragment"
+        android:label="Detail">
+
+        <argument
+            android:name="mealId"
+            app:argType="string"/>
+
+    </fragment>
+
+
+
+
+</navigation>
